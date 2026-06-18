@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Mining | Earth 2050</title>
+    <link rel="stylesheet" href="styles.css?v=1781728221587">
+    <style>
+        .mining-hud {
+            position: absolute;
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%);
+            z-index: 5;
+            text-align: right;
+        }
+
+        .resource-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 1.5rem;
+            border-radius: 16px;
+            backdrop-filter: blur(15px);
+            margin-bottom: 1rem;
+            width: 280px;
+            text-align: left;
+        }
+
+        .resource-title {
+            font-family: monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+        }
+
+        .resource-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f59e0b;
+            font-family: monospace;
+        }
+
+        .laser-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.7rem;
+            color: #10b981;
+            margin-top: 10px;
+        }
+
+        .laser-dot {
+            width: 6px;
+            height: 6px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        @media(max-width:1100px) {
+            .mining-hud {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body id="mining-page">
+
+    <div id="page-transition-layer" class="transition-sweep">
+        <div class="transition-logo">EARTH<span>/2050</span></div>
+    </div>
+
+    <div id="holographic-dashboard" class="glass-modal hidden">
+        <div class="hologram-interface">
+            <div class="holo-header">
+                <h2>CORE <em>COMMAND</em></h2>
+                <button id="close-dash" class="icon-btn close"><svg width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg></button>
+            </div>
+            <div class="holo-grid">
+                <div class="dash-card">
+                    <h4>Global System Speed</h4>
+                    <p>Adjust the real-time physics rotation speed of all 3D orbital, mining, and kinetic nodes.</p>
+                    <input type="range" id="sys-speed-slider" class="holo-slider" min="0" max="3" step="0.1" value="1">
+                    <div class="slider-val">Multiplier: <span id="speed-val-display">1.0x</span></div>
+                </div>
+                <div class="dash-card">
+                    <h4>Primary Interface Hue</h4>
+                    <p>Override the default emergency accent color across the entire network.</p>
+                    <div class="color-picker-group">
+                        <button class="color-btn" data-color="#3b82f6" style="background:#3b82f6;"></button>
+                        <button class="color-btn" data-color="#10b981" style="background:#10b981;"></button>
+                        <button class="color-btn" data-color="#f59e0b" style="background:#f59e0b;"></button>
+                        <button class="color-btn" data-color="#ef4444" style="background:#ef4444;"></button>
+                        <button class="color-btn" data-color="#8b5cf6" style="background:#8b5cf6;"></button>
+                    </div>
+                </div>
+            </div>
+            <div class="holo-footer">
+                <div class="status-indicator-pill liquid-blur" style="border: 1px solid #10b981;">
+                    <span class="pulse-beacon status-online" style="background:#10b981;"></span>
+                    <span class="pill-label" style="color:#10b981;">OPERATOR OVERRIDE ACTIVE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <nav class="premium-nav">
+        <a href="index.html" class="nav-logo">
+            <div class="nav-logo-icon"></div>
+            EARTH<span class="nav-logo-dim">/2050</span>
+        </a>
+        
+        
+        <div class="nav-center-links">
+            <a href="index.html" class="nav-link ">Overview</a>
+            <a href="debris.html" class="nav-link ">Orbit</a>
+            <a href="mining.html" class="nav-link active">Core</a>
+            <a href="kinetic.html" class="nav-link ">Kinetic</a>
+            <a href="biosphere.html" class="nav-link ">Biosphere</a>
+        </div>
+        
+
+        <div class="nav-right-actions">
+            <button id="global-theme-toggle" class="global-theme-toggle" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <a href="login.html" class="nav-portal-btn" id="nav-system-access">System Access</a>
+        </div>
+    </nav>
+
+
+
+    <div id="webgl-container"></div>
+
+    <main>
+        <section id="hero-viewport">
+            <div class="hero-layout-grid">
+                <div class="hero-left-col">
+                    <div class="meta-label" style="color:#f59e0b;">Extraction Sector 09</div>
+                    <h1 class="display-title">Deep Core <em>Harvesting</em></h1>
+                    <p class="hero-lead">Autonomous drone swarms extracting high-density rare earth minerals from
+                        captured near-Earth objects. We map these dense relational schemas to maintain thermal stability
+                        limits across the asteroid belt.</p>
+                </div>
+            </div>
+
+            <div class="mining-hud">
+                <div class="resource-card liquid-blur">
+                    <div class="resource-title">// HELIUM-3 YIELD</div>
+                    <div class="resource-value">4,192 KG/H</div>
+                    <div class="laser-status">
+                        <div class="laser-dot"></div> EXTRACTION BEAMS ACTIVE
+                    </div>
+                </div>
+                <div class="resource-card liquid-blur">
+                    <div class="resource-title">// SILICATE DENSITY</div>
+                    <div class="resource-value">88.4%</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="extraction-data">
+            <div class="section-header-panel" style="max-width: 800px;">
+                <div class="meta-label">Resource Catalog</div>
+                <h2>Yield Metrics Matrix</h2>
+                <p>Live queried data from the autonomous extraction grids. This table tracks primary elemental returns,
+                    comparing theoretical deposits against actual hourly payloads pulled from the mantle.</p>
+            </div>
+
+            <div class="data-table-wrapper liquid-blur">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Resource Designation</th>
+                            <th>Extraction Depth</th>
+                            <th>Current Yield (Tons)</th>
+                            <th>Purity / Volatility</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Palladium (Pd)</strong></td>
+                            <td>Outer Crust (12m)</td>
+                            <td>284.5</td>
+                            <td><span class="risk-low" style="color:#10b981;">HIGH (99.2%)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Platinum (Pt)</strong></td>
+                            <td>Mantle Layer (45m)</td>
+                            <td>112.1</td>
+                            <td><span class="risk-low" style="color:#10b981;">HIGH (98.5%)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Helium-3 (He-3)</strong></td>
+                            <td>Core Vapor (88m)</td>
+                            <td>4,192 (KG)</td>
+                            <td><span class="risk-high" style="color:#ef4444;">VOLATILE (85%)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Neodymium (Nd)</strong></td>
+                            <td>Silicate Boundary (30m)</td>
+                            <td>94.8</td>
+                            <td><span class="risk-med" style="color:#f59e0b;">STABLE (91.4%)</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Titanium (Ti)</strong></td>
+                            <td>Deep Mantle (60m)</td>
+                            <td>410.0</td>
+                            <td><span class="risk-low" style="color:#10b981;">HIGH (97.8%)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="drone-telemetry">
+            <div class="vitals-split-layout">
+                <div class="vitals-left-panel">
+                    <div class="meta-label" style="color:#f59e0b;">Swarm Analytics</div>
+                    <h2>Thermal Dynamics</h2>
+                    <p>Operating in the vacuum of space, our autonomous laser drones face extreme temperature shifts.
+                        This system queries real-time operational limits to prevent core meltdowns during deep crust
+                        penetration.</p>
+                </div>
+
+                <div class="vitals-right-panel">
+                    <div class="monitor-data-strip liquid-blur">
+                        <div class="strip-meta">
+                            <div class="strip-title">Ablation Laser Core Temp</div>
+                            <div class="strip-metric">4,200°C</div>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-progress="88%"
+                                style="background: linear-gradient(90deg, #f59e0b, #ef4444);"></div>
+                        </div>
+                    </div>
+
+                    <div class="monitor-data-strip liquid-blur">
+                        <div class="strip-meta">
+                            <div class="strip-title">Drone Battery Integrity</div>
+                            <div class="strip-metric">94.2%</div>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-progress="94.2%" style="background:#10b981;"></div>
+                        </div>
+                    </div>
+
+                    <div class="monitor-data-strip liquid-blur">
+                        <div class="strip-meta">
+                            <div class="strip-title">Hull Radiation Shielding</div>
+                            <div class="strip-metric">Warning: 41%</div>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-progress="41%" style="background:#ef4444;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategic-impact" style="border-top: 1px solid var(--nav-border); padding-bottom: 5rem;">
+            <div class="section-header-panel">
+                <div class="meta-label">Economic Evolution</div>
+                <h2>The Deep Core Era</h2>
+            </div>
+            <div class="editorial-text-col">
+                <p>The transition from terrestrial mining to extra-terrestrial harvesting fundamentally altered the
+                    global economy by 2045. As Earth's rare metal reserves were depleted by the technological boom,
+                    orbital captures of near-Earth asteroids became our primary lifeline.</p>
+                <p>Our drone swarms operate on advanced hive-mind algorithms. They do not merely drill; they map the
+                    atomic structures of the asteroid, sending back entity-relationship logs of mineral deposits to the
+                    mainframe. This allows for precision laser ablation, burning away useless silicate to extract pure,
+                    unoxidized metals.</p>
+                <p>Currently, Sector 09 alone produces enough Helium-3 to power the North American and Asian kinetic
+                    grids combined. However, the operational hazards remain high. Micro-debris impacts and sudden
+                    internal temperature spikes within the asteroid core require constant automated recalibration to
+                    prevent catastrophic structural collapse.</p>
+            </div>
+        </section>
+    
+        <section id="thermal-dynamics" style="border-top: 1px solid var(--nav-border); padding: 5rem 1.5rem;">
+            <div class="vitals-split-layout" style="max-width: 1400px; margin: 0 auto;">
+                <div class="vitals-left-panel">
+                    <div class="meta-label" style="color:#f59e0b;">Subterranean Diagnostics</div>
+                    <h2>Material Processing Pipeline</h2>
+                    <p>Once rare earth minerals are ablated from the asteroid core, they are transported via magnetic rails to the orbital smelters. This pipeline is fully automated and runs at 0 gravity to ensure perfect crystalline structures in the resulting alloys.</p>
+                </div>
+                <div class="vitals-right-panel">
+                    <div class="hud-telemetry-box liquid-blur">
+                        <div class="hud-row"><span>Smelter Array Alpha</span><span style="color:#10b981;">3200°C - OPTIMAL</span></div>
+                        <div class="hud-row"><span>Magnetic Rail Tension</span><span style="color:#f59e0b;">8.4 G - FLUCTUATING</span></div>
+                        <div class="hud-row"><span>Slag Ejection Rate</span><span>12.4 T/Hour</span></div>
+                        <div class="hud-row"><span>Refined Output (Daily)</span><span style="color:#3b82f6;">420 Tons</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+    </main>
+
+    
+    <footer id="operations-terminal" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 4rem; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.4));">
+        <div class="footer-layout-matrix" style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 4rem; max-width: 1400px; margin: 0 auto 4rem auto; padding: 0 2rem;">
+            
+            <div class="footer-brand-column">
+                <div class="logo" style="margin-bottom: 1.5rem; font-size: 1.2rem;">
+                    <div class="logo-dot" style="background:var(--accent-color); box-shadow:0 0 10px var(--accent-color);"></div>
+                    EARTH<span>/2050</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">Global infrastructure directory and planetary telemetry mesh. Unified under the 2050 Earth Restoration Act.</p>
+            </div>
+
+            <div class="footer-links-grid" style="display: flex; justify-content: space-around; font-family: monospace; font-size: 0.8rem;">
+                <div>
+                    <h5 style="color: var(--text-primary); margin-bottom: 1rem; letter-spacing: 1px;">SYSTEMS</h5>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.8rem;">
+                        <li><a href="debris.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;">Orbital Defense</a></li>
+                        <li><a href="mining.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;">Deep Core Mining</a></li>
+                        <li><a href="kinetic.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;">Kinetic Grid</a></li>
+                        <li><a href="biosphere.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;">Biosphere</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 style="color: var(--text-primary); margin-bottom: 1rem; letter-spacing: 1px;">TELEMETRY</h5>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.8rem;">
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Live Metrics</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">System Logs</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">API Access</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-status-column" style="text-align: right;">
+                <div class="status-indicator-pill" style="display: inline-flex; border: 1px solid var(--accent-color); background: rgba(0,0,0,0.2); padding: 0.5rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;">
+                    <span class="pulse-beacon" style="background:var(--accent-color); box-shadow:0 0 10px var(--accent-color); width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 10px;"></span>
+                    <span style="font-family: monospace; font-size: 0.7rem; color: var(--text-primary);">ALL SYSTEMS NOMINAL</span>
+                </div>
+                <div style="font-family: monospace; font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 0.5rem;">LATEST_SYNC: <span style="color:var(--text-primary);">LIVE</span></div>
+                <div style="font-family: monospace; font-size: 0.7rem; color: var(--text-secondary);">NODE: <span style="color:var(--text-primary);">GCS-09</span></div>
+            </div>
+
+        </div>
+
+        <div class="footer-base-clearance-bar" style="border-top: 1px solid rgba(255,255,255,0.05); padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; font-family: monospace; font-size: 0.7rem; color: var(--text-muted); max-width: 1400px; margin: 0 auto;">
+            <div>© 2050 GLOBAL PROTOCOL LABS</div>
+            
+            <button id="orbital-return-trigger" style="background: none; border: 1px solid var(--glass-border); padding: 0.5rem 1.5rem; border-radius: 50px; color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: monospace; font-size: 0.7rem; transition: all 0.3s;">
+                <span>RETURN TO TOP</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+
+            <div>SECURE_HASH: 0x9928AF1102EC3B</div>
+        </div>
+    </footer>
+
+
+    <div class="mobile-app-dock liquid-blur">
+        <a href="index.html" class="dock-item"><span class="dock-icon"><svg width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg></span><span class="dock-label">Home</span></a>
+        <a href="debris.html" class="dock-item"><span class="dock-icon"><svg width="20" height="20" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg></span><span class="dock-label">Orbit</span></a>
+        <a href="mining.html" class="dock-item active" style="color:#f59e0b;"><span class="dock-icon"><svg width="20"
+                    height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                </svg></span><span class="dock-label">Mine</span></a>
+        <a href="biosphere.html" class="dock-item"><span class="dock-icon"><svg width="20" height="20"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M12 2.69C12 2.69 4 7 4 14C4 18.42 7.58 22 12 22C16.42 22 20 18.42 20 14C20 7 12 2.69 12 2.69Z" />
+                </svg></span><span class="dock-label">Bio</span></a>
+        <a href="login.html" class="dock-item" id="mobile-portal-btn"><span class="dock-icon"><svg width="20" height="20"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg></span><span class="dock-label">Sys</span></a>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>

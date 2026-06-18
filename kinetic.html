@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetic Grid | Earth 2050</title>
+    <link rel="stylesheet" href="styles.css?v=1781728221587">
+</head>
+
+<body id="kinetic-page">
+
+    <div id="page-transition-layer" class="transition-sweep">
+        <div class="transition-logo">EARTH<span>/2050</span></div>
+    </div>
+
+    <div id="holographic-dashboard" class="glass-modal hidden">
+        <div class="hologram-interface">
+            <div class="holo-header">
+                <h2>CORE <em>COMMAND</em></h2>
+                <button id="close-dash" class="icon-btn close"><svg width="24" height="24" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg></button>
+            </div>
+            <div class="holo-grid">
+                <div class="dash-card">
+                    <h4>Global System Speed</h4>
+                    <p>Adjust the real-time physics rotation speed of all 3D orbital, mining, and kinetic nodes.</p>
+                    <input type="range" id="sys-speed-slider" class="holo-slider" min="0" max="3" step="0.1" value="1">
+                    <div class="slider-val">Multiplier: <span id="speed-val-display">1.0x</span></div>
+                </div>
+                <div class="dash-card">
+                    <h4>Primary Interface Hue</h4>
+                    <p>Override the default emergency accent color across the entire network.</p>
+                    <div class="color-picker-group">
+                        <button class="color-btn" data-color="#3b82f6" style="background:#3b82f6;"></button>
+                        <button class="color-btn" data-color="#10b981" style="background:#10b981;"></button>
+                        <button class="color-btn" data-color="#f59e0b" style="background:#f59e0b;"></button>
+                        <button class="color-btn" data-color="#ef4444" style="background:#ef4444;"></button>
+                        <button class="color-btn" data-color="#8b5cf6" style="background:#8b5cf6;"></button>
+                    </div>
+                </div>
+            </div>
+            <div class="holo-footer">
+                <div class="status-indicator-pill liquid-blur" style="border: 1px solid #10b981;">
+                    <span class="pulse-beacon status-online" style="background:#10b981;"></span>
+                    <span class="pill-label" style="color:#10b981;">OPERATOR OVERRIDE ACTIVE</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <nav class="premium-nav">
+        <a href="index.html" class="nav-logo">
+            <div class="nav-logo-icon"></div>
+            EARTH<span class="nav-logo-dim">/2050</span>
+        </a>
+        
+        
+        <div class="nav-center-links">
+            <a href="index.html" class="nav-link ">Overview</a>
+            <a href="debris.html" class="nav-link ">Orbit</a>
+            <a href="mining.html" class="nav-link ">Core</a>
+            <a href="kinetic.html" class="nav-link active">Kinetic</a>
+            <a href="biosphere.html" class="nav-link ">Biosphere</a>
+        </div>
+        
+
+        <div class="nav-right-actions">
+            <button id="global-theme-toggle" class="global-theme-toggle" aria-label="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <a href="login.html" class="nav-portal-btn" id="nav-system-access">System Access</a>
+        </div>
+    </nav>
+
+
+
+    <div id="webgl-container"></div>
+
+    <main>
+        <section id="hero-viewport">
+            <div class="hero-layout-grid">
+                <div class="hero-left-col">
+                    <div class="meta-label" style="color:var(--accent-color);">Tectonic Energy Harvesting</div>
+                    <h1 class="display-title">Kinetic <em>Grid</em></h1>
+                    <p class="hero-lead">Harnessing the immense subterranean power of tectonic shifts. The kinetic grid
+                        absorbs seismic energy and converts it into pure, limitless electrical distribution pipelines
+                        for the surface cities.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="grid-data">
+            <div class="section-header-panel">
+                <div class="meta-label">Seismic Conversion</div>
+                <h2>Tectonic Pipelines</h2>
+                <p>Tracking live seismic fractures converted into usable megawatt grids. No energy is wasted; the
+                    earth's natural violent movements now fuel the reconstruction of the surface.</p>
+            </div>
+
+            <div class="data-table-wrapper liquid-blur">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Fault Line / Node</th>
+                            <th>Depth Focus</th>
+                            <th>Kinetic Yield</th>
+                            <th>Grid Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>San Andreas Pipeline Alpha</strong></td>
+                            <td>42 km</td>
+                            <td>12,400 MW/h</td>
+                            <td><span class="risk-low" style="color:var(--accent-color);">PULSING</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pacific Ring Node Gamma</strong></td>
+                            <td>18 km</td>
+                            <td>34,100 MW/h</td>
+                            <td><span class="risk-low" style="color:var(--accent-color);">PULSING</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    
+        <section id="faultline-mapping" style="border-top: 1px solid var(--nav-border); padding: 5rem 1.5rem;">
+            <div class="section-header-panel" style="max-width: 800px; margin: 0 auto 4rem auto; text-align: center;">
+                <div class="meta-label" style="color:var(--accent-color);">Energy Distribution</div>
+                <h2>Global Faultline Grid</h2>
+                <p>By placing shock-absorber megastructures directly onto active tectonic plates, we have neutralized earthquakes and created an infinite power source.</p>
+            </div>
+            <div class="staggered-directory-layout" style="max-width: 1400px; margin: 0 auto;">
+                <div class="premium-glass-card liquid-blur">
+                    <div class="node-meta"><span class="node-index">// GRID_ALPHA</span><span class="node-badge" style="color:var(--accent-color);">MAX YIELD</span></div>
+                    <div class="node-content">
+                        <h3>Ring of Fire Tap</h3>
+                        <p>The largest kinetic harvester on Earth. Placed along the Pacific Rim, this system generates 60% of the world's power by converting oceanic trench friction into electrical potential.</p>
+                    </div>
+                </div>
+                <div class="premium-glass-card liquid-blur">
+                    <div class="node-meta"><span class="node-index">// GRID_BETA</span><span class="node-badge" style="color:#10b981;">STABLE</span></div>
+                    <div class="node-content">
+                        <h3>Mid-Atlantic Ridge</h3>
+                        <p>An underwater cable network that stretches across the Atlantic floor. It uses the slow divergence of tectonic plates to slowly wind massive subterranean flywheels.</p>
+                    </div>
+                </div>
+                <div class="premium-glass-card liquid-blur">
+                    <div class="node-meta"><span class="node-index">// GRID_GAMMA</span><span class="node-badge" style="color:#f59e0b;">MAINTENANCE</span></div>
+                    <div class="node-content">
+                        <h3>Himalayan Thermal Vent</h3>
+                        <p>A secondary system that captures geothermal exhaust from tectonic friction points, utilizing steam to drive high-capacity secondary turbines.</p>
+                    </div>
+                </div>
+                <div class="premium-glass-card liquid-blur">
+                    <div class="node-meta"><span class="node-index">// GRID_DELTA</span><span class="node-badge" style="color:#ef4444;">CRITICAL</span></div>
+                    <div class="node-content">
+                        <h3>San Andreas Dampener</h3>
+                        <p>Currently absorbing massive shear stress. The dampener converts potential destructive force into a focused megawatt beam sent directly to the orbital defense grid.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="magma-flow-routing" style="border-top: 1px solid var(--nav-border); padding: 5rem 1.5rem;">
+            <div class="vitals-split-layout" style="max-width: 1400px; margin: 0 auto;">
+                <div class="vitals-left-panel">
+                    <div class="meta-label" style="color:var(--accent-color);">Subterranean Diagnostics</div>
+                    <h2>Magma Flow Routing</h2>
+                    <p>Live analysis of mantle convection currents. By predicting the flow of magma 200 kilometers below the crust, we can pre-align our kinetic absorbers to maximize energy harvest and prevent surface rupture.</p>
+                    
+                    <div class="oscilloscope-container liquid-blur" style="margin-top: 3rem;">
+                        <div class="oscilloscope-label">CONVECTION CURRENT RESONANCE</div>
+                        <svg id="metric-waveform" viewBox="0 0 400 100" preserveAspectRatio="none">
+                            <path class="wave-path back-wave" d="M 0 50 L 400 50"></path>
+                            <path class="wave-path front-wave" d="M 0 50 L 400 50"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="vitals-right-panel">
+                    <div class="monitor-data-strip liquid-blur">
+                        <div class="strip-meta">
+                            <div class="strip-title">Mantle Pressure Index</div>
+                            <div class="strip-metric" style="color:var(--accent-color);">8.4 GPA</div>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-progress="84%" style="background:var(--accent-color);"></div>
+                        </div>
+                    </div>
+
+                    <div class="monitor-data-strip liquid-blur">
+                        <div class="strip-meta">
+                            <div class="strip-title">Thermal Dissipation Rate</div>
+                            <div class="strip-metric">94.2%</div>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-progress="94.2%" style="background:#10b981;"></div>
+                        </div>
+                    </div>
+
+                    <div class="monitor-data-strip liquid-blur" style="border-color: rgba(239, 68, 68, 0.3);">
+                        <div class="strip-meta">
+                            <div class="strip-title">Crustal Stress Warning</div>
+                            <div class="strip-metric" style="color:#ef4444;">CRITICAL</div>
+                        </div>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-progress="98%" style="background:#ef4444;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kinetic-lore" style="border-top: 1px solid var(--nav-border); padding: 5rem 1.5rem;">
+            <div class="section-header-panel" style="max-width: 800px; margin: 0 auto; text-align: center;">
+                <div class="meta-label">Historical Archive</div>
+                <h2>The Tectonic Paradigm</h2>
+            </div>
+            <div class="editorial-text-col" style="max-width: 1400px; margin: 3rem auto 0 auto;">
+                <p>Before the Earth Restoration Act of 2050, humanity viewed tectonic activity as an unavoidable natural disaster. The catastrophic Pacific Rim collapse of 2038 forced a global shift in engineering philosophy. Instead of building structures to withstand earthquakes, we built structures to consume them.</p>
+                <p>The deployment of the Kinetic Grid required boring shafts 40 kilometers deep into the Earth's crust, installing massive tungsten-carbide shock absorbers. These structures operate on a planetary scale. When a tectonic plate shifts, the resulting kinetic energy is captured by the absorbers, winding massive subterranean flywheels that store the energy indefinitely.</p>
+                <p>This paradigm shift not only eliminated the threat of earthquakes in major metropolitan zones but also solved the global energy crisis overnight. The Earth itself is now a massive, self-sustaining battery. However, managing the grid requires constant vigilance. The "San Andreas Dampener" requires bi-weekly recalibration to prevent the stored kinetic energy from overloading the orbital transmission beams.</p>
+            </div>
+        </section>
+    
+    </main>
+
+    
+    <footer id="operations-terminal" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 4rem; background: linear-gradient(180deg, transparent, rgba(0,0,0,0.4));">
+        <div class="footer-layout-matrix" style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 4rem; max-width: 1400px; margin: 0 auto 4rem auto; padding: 0 2rem;">
+            
+            <div class="footer-brand-column">
+                <div class="logo" style="margin-bottom: 1.5rem; font-size: 1.2rem;">
+                    <div class="logo-dot" style="background:var(--accent-color); box-shadow:0 0 10px var(--accent-color);"></div>
+                    EARTH<span>/2050</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6;">Global infrastructure directory and planetary telemetry mesh. Unified under the 2050 Earth Restoration Act.</p>
+            </div>
+
+            <div class="footer-links-grid" style="display: flex; justify-content: space-around; font-family: monospace; font-size: 0.8rem;">
+                <div>
+                    <h5 style="color: var(--text-primary); margin-bottom: 1rem; letter-spacing: 1px;">SYSTEMS</h5>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.8rem;">
+                        <li><a href="debris.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;">Orbital Defense</a></li>
+                        <li><a href="mining.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;">Deep Core Mining</a></li>
+                        <li><a href="kinetic.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;">Kinetic Grid</a></li>
+                        <li><a href="biosphere.html" style="color: var(--text-secondary); text-decoration: none; transition: color 0.3s;">Biosphere</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 style="color: var(--text-primary); margin-bottom: 1rem; letter-spacing: 1px;">TELEMETRY</h5>
+                    <ul style="list-style: none; padding: 0; display: flex; flex-direction: column; gap: 0.8rem;">
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">Live Metrics</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">System Logs</a></li>
+                        <li><a href="#" style="color: var(--text-secondary); text-decoration: none;">API Access</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-status-column" style="text-align: right;">
+                <div class="status-indicator-pill" style="display: inline-flex; border: 1px solid var(--accent-color); background: rgba(0,0,0,0.2); padding: 0.5rem 1rem; border-radius: 50px; margin-bottom: 1.5rem;">
+                    <span class="pulse-beacon" style="background:var(--accent-color); box-shadow:0 0 10px var(--accent-color); width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 10px;"></span>
+                    <span style="font-family: monospace; font-size: 0.7rem; color: var(--text-primary);">ALL SYSTEMS NOMINAL</span>
+                </div>
+                <div style="font-family: monospace; font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 0.5rem;">LATEST_SYNC: <span style="color:var(--text-primary);">LIVE</span></div>
+                <div style="font-family: monospace; font-size: 0.7rem; color: var(--text-secondary);">NODE: <span style="color:var(--text-primary);">GCS-09</span></div>
+            </div>
+
+        </div>
+
+        <div class="footer-base-clearance-bar" style="border-top: 1px solid rgba(255,255,255,0.05); padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; font-family: monospace; font-size: 0.7rem; color: var(--text-muted); max-width: 1400px; margin: 0 auto;">
+            <div>© 2050 GLOBAL PROTOCOL LABS</div>
+            
+            <button id="orbital-return-trigger" style="background: none; border: 1px solid var(--glass-border); padding: 0.5rem 1.5rem; border-radius: 50px; color: var(--text-primary); cursor: pointer; display: flex; align-items: center; gap: 8px; font-family: monospace; font-size: 0.7rem; transition: all 0.3s;">
+                <span>RETURN TO TOP</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--accent-color)" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            </button>
+
+            <div>SECURE_HASH: 0x9928AF1102EC3B</div>
+        </div>
+    </footer>
+
+
+    <div class="mobile-app-dock liquid-blur">
+        <a href="index.html" class="dock-item">
+            <span class="dock-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                </svg></span>
+            <span class="dock-label">Home</span>
+        </a>
+        <a href="debris.html" class="dock-item">
+            <span class="dock-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path
+                        d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg></span>
+            <span class="dock-label">Orbit</span>
+        </a>
+        <a href="mining.html" class="dock-item">
+            <span class="dock-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path
+                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                </svg></span>
+            <span class="dock-label">Mine</span>
+        </a>
+        <a href="biosphere.html" class="dock-item">
+            <span class="dock-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <path
+                        d="M12 2.69C12 2.69 4 7 4 14C4 18.42 7.58 22 12 22C16.42 22 20 18.42 20 14C20 7 12 2.69 12 2.69Z" />
+                </svg></span>
+            <span class="dock-label">Bio</span>
+        </a>
+        <a href="login.html" class="dock-item" id="mobile-portal-btn">
+            <span class="dock-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                </svg></span>
+            <span class="dock-label">Sys</span>
+        </a>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+
+</html>
